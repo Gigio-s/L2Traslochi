@@ -1,0 +1,8 @@
+_archivio/
+_grafiche-higgsfield/
+da eliminare/
+*.bat
+*.ps1
+.DS_Store
+Thumbs.db
+desktop.ini
