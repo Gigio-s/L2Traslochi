@@ -3,7 +3,7 @@
    Con i due codici vuoti e' tutto spento. "Rifiuta" e la X valgono come no. La scelta dura 6 mesi.
    In fondo a ogni pagina compare "Preferenze cookie" per cambiare idea. */
 (function(){
-  var CLARITY='zyp0y2gszf', GOOGLE='G-TLNJRL30Z7';
+  var EN=/^en/i.test(document.documentElement.lang), CLARITY='zyp0y2gszf', GOOGLE='G-TLNJRL30Z7';
   if(!CLARITY && !GOOGLE) return;
   var NOME='l2t_cookie', VER=1, DURATA=180*864e5, partite=false;
   function leggi(){ try{ var v=JSON.parse(localStorage.getItem(NOME)); return v && v.ver===VER && Date.now()-v.quando<DURATA ? v : null; }catch(e){ return null; } }
@@ -27,13 +27,13 @@
   function mostra(fuoco){
     if(document.getElementById('l2-ck')) return;
     var p=leggi()||{}, d=document.createElement('div');
-    d.id='l2-ck'; d.setAttribute('role','region'); d.setAttribute('aria-label','Scelta sui cookie');
-    d.innerHTML='<button type="button" class="x" aria-label="Chiudi e rifiuta">&times;</button><p>Vorremmo usare cookie statistici per capire come viene usato il sito. Senza il tuo s\u00ec non partono. <a href="/privacy.html#cookie">Privacy e cookie</a></p>'+
+    d.id='l2-ck'; d.setAttribute('role','region'); d.setAttribute('aria-label',EN?'Cookie choice':'Scelta sui cookie');
+    d.innerHTML=EN?'<button type="button" class="x" aria-label="Close and decline">&times;</button><p>We would like to use statistics cookies to understand how the site is used. They only start if you say yes. <a href="/privacy.html#cookie">Privacy and cookies (in Italian)</a></p><div class="det" hidden><label><input type="checkbox" data-k="clarity"> Microsoft Clarity: how pages are used</label><label><input type="checkbox" data-k="google"> Google Analytics: how many visits and from where</label></div><div class="sc"><button type="button" class="no">Decline</button><button type="button" class="si">Accept</button></div><button type="button" class="pers" aria-expanded="false">Customize</button>':'<button type="button" class="x" aria-label="Chiudi e rifiuta">&times;</button><p>Vorremmo usare cookie statistici per capire come viene usato il sito. Senza il tuo s\u00ec non partono. <a href="/privacy.html#cookie">Privacy e cookie</a></p>'+
       '<div class="det" hidden><label><input type="checkbox" data-k="clarity"> Microsoft Clarity: come si usano le pagine</label><label><input type="checkbox" data-k="google"> Google Analytics: quante visite e da dove</label></div>'+
       '<div class="sc"><button type="button" class="no">Rifiuta</button><button type="button" class="si">Accetta</button></div><button type="button" class="pers" aria-expanded="false">Personalizza</button>';
     var det=d.querySelector('.det'), cl=d.querySelector('[data-k=clarity]'), go=d.querySelector('[data-k=google]'), pers=d.querySelector('.pers');
     cl.checked=!!p.clarity; go.checked=!!p.google;
-    pers.onclick=function(){ if(det.hidden){ det.hidden=false; pers.textContent='Salva queste scelte'; pers.setAttribute('aria-expanded','true'); } else salva(cl.checked,go.checked); };
+    pers.onclick=function(){ if(det.hidden){ det.hidden=false; pers.textContent=EN?'Save these choices':'Salva queste scelte'; pers.setAttribute('aria-expanded','true'); } else salva(cl.checked,go.checked); };
     d.querySelector('.no').onclick=d.querySelector('.x').onclick=function(){ salva(false,false); };
     d.querySelector('.si').onclick=function(){ salva(true,true); };
     document.body.appendChild(d); if(fuoco) d.querySelector('.no').focus();
@@ -47,7 +47,7 @@
   function via(){
     document.head.appendChild(st);
     var f=document.querySelector('.footer-html-inner p');
-    if(f){ f.appendChild(document.createTextNode(' - ')); var b=document.createElement('button'); b.type='button'; b.className='l2-ckp'; b.textContent='Preferenze cookie'; b.onclick=function(){ mostra(true); }; f.appendChild(b); }
+    if(f){ f.appendChild(document.createTextNode(' - ')); var b=document.createElement('button'); b.type='button'; b.className='l2-ckp'; b.textContent=EN?'Cookie preferences':'Preferenze cookie'; b.onclick=function(){ mostra(true); }; f.appendChild(b); }
     var v=leggi(); if(v) avvia(v); else mostra(false);
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',via); else via();
