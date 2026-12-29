@@ -251,3 +251,5 @@
 .l2 h2 img.l2-rvlogo{display:inline-block;vertical-align:middle;margin:0 10px 0 0;width:40px;height:auto}
 @media (min-width:761px){.l2-grid3.l2-g4{grid-template-columns:repeat(4,1fr)}}
 @media (min-width:761px) and (max-width:1000px){.l2-grid3.l2-g4{grid-template-columns:1fr 1fr}}
+/* testata con quattro pulsanti sui portatili (29/12/2026) */
+@media (min-width:1201px) and (max-width:1480px){.l2-hdr-btns{gap:6px;margin-right:8px}.l2-hb{font-size:12.5px;padding:9px 8px}#site-navigation .menu>li>a{padding-left:.5em!important;padding-right:.5em!important;font-size:15px}.site-header .header-social-inner-wrap{flex-wrap:nowrap}}
